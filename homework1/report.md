@@ -211,49 +211,45 @@ Ackermann 函數是一個典型的遞迴函數，其數學定義如下： 1.​ 
 以下為主要程式碼：
 
 ```cpp
+#include <algorithm>
+#include <cmath>
+#include <cstdio>
+#include <cstring>
+#include <cstdlib>
+#include <fstream>
 #include <iostream>
+#include <random>
+#include <sstream>
+#include <string>
 using namespace std;
+int Akm(int m, int n) {
+    int stack[10000]; 
+    int top = 0;        
+    stack[top++] = m;   
 
-int ack_non_recursive(int m, int n) {
-    int stackM[1000];  
-    int top = -1;      
-
-    stackM[++top] = m; 
-
-    while (top >= 0) {
-        m = stackM[top--]; 
+    while (top > 0) {
+        m = stack[--top];
 
         if (m == 0) {
-            n = n + 1;
-        }
-        else if (n == 0) {
-            n = 1;
-            stackM[++top] = m - 1; 
-        }
-        else {
-            
-            stackM[++top] = m - 1;
-            stackM[++top] = m;
+            n = n + 1;     
+        } else if (n == 0) {
+            n = 1;        
+            stack[top++] = m - 1;
+        } else {
+            stack[top++] = m - 1; 
+            stack[top++] = m; 
             n = n - 1;
         }
     }
-
     return n;
 }
-
 int main() {
     int m, n;
-    cout << "A(m,n)" << endl;
-    cout << "輸入m值: ";
-    cin >> m;
-    cout << "輸入n值: ";
-    cin >> n;
-
-    int result = ack_non_recursive(m, n);
-    cout << "Ackermann(" << m << "," << n << ") = " << result << endl;
-
+    cin >> m >> n;
+    cout << Akm(m, n) << endl;
     return 0;
 }
+
 ```
 ## 效能分析
 
@@ -286,10 +282,8 @@ int main() {
 ```shell
 $ g++ ack_nonrecursive.cpp -std=c++14 -o ack_nonrecursive (Visual Studio 2022 為C++14)
 $ ack_nonrecursive.exe
-A(m,n)
-輸入m值:(輸入) 0
-輸入n值:(輸入) 0
-Ackermann(0,0) = 1
+輸入3 4
+輸出125
 ```
 
 ### 結論
