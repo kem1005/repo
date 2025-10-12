@@ -44,27 +44,32 @@ Ackermann 函數是一個典型的遞迴函數，其數學定義如下： 1.​ 
 以下為主要程式碼：
 
 ```cpp
-#include<iostream>
+#include <algorithm>
+#include <cmath>
+#include <cstdio>
+#include <cstring>
+#include <cstdlib>
+#include <fstream>
+#include <iostream>
+#include <random>
+#include <sstream>
+#include <string>
 using namespace std;
-int ack(int m, int n) {
-	if (m == 0)return n + 1;
-	else if ((m > 0) && (n == 0)) return ack(m - 1, 1);
-	else if ((m > 0) && (n > 0)) return ack(m - 1, ack(m, n - 1));
-
+int Akm(int m, int n) {
+    if (m == 0)
+        return n + 1;
+    else if (n == 0)
+        return Akm(m - 1, 1);
+    else
+        return Akm(m - 1, Akm(m, n - 1));
 }
 int main() {
-	int A;
-	int m, n;
-	cout << "A(m,n)" << endl;
-	cout << "輸入m值" << endl;
-	cin >> m;
-	cout << "輸入m值" << endl;
-	cin >> n;
-	A = ack(m, n);
-	cout << A << endl;
-	return 0;
-
+    int m, n;
+    cin >> m >> n;
+    cout << Akm(m, n) << endl;
+    return 0;
 }
+
 ```
 ## 效能分析
 1. 時間複雜度：沒有一個多項式或指數函數可以準確描述它的時間複雜度。例如:
@@ -97,14 +102,8 @@ int main() {
 ### 編譯與執行指令
 
 ```shell
-$ g++ ack.cpp -std=c++14 -o ack (Visual Studio 2022 為C++14)
-$ ack.exe
-A(m,n)
-輸入 m 值:
-(輸入)2
-輸入 n 值:
-(輸入)3
-(結果): 9
+輸入0 3
+則輸出4
 ```
 
 ## 開發報告
@@ -119,10 +118,13 @@ A(m,n)
 程式使用 C++14，核心是遞迴函數 ack：
 ```cpp
 
-int ack(int m, int n) {
-    if (m == 0) return n + 1;
-    else if (n == 0) return ack(m - 1, 1);
-    else return ack(m - 1, ack(m, n - 1));
+int Akm(int m, int n) {
+    if (m == 0)
+        return n + 1;
+    else if (n == 0)
+        return Akm(m - 1, 1);
+    else
+        return Akm(m - 1, Akm(m, n - 1));
 }
 ```
 m = 0 → 回傳 n+1
