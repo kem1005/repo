@@ -364,12 +364,11 @@ S生成其所有子集合（powerset），並將每個子集合印出。
 #include <iostream>
 using namespace std;
 void printSubset(char subset[], int size) {
-    cout << "{";
     for (int i = 0; i < size; i++) {
         cout << subset[i];
         if (i < size - 1) cout << ",";
     }
-    cout << "}" << endl;
+    cout << "\n" << endl;
 }
 void powerset(char set[], int n, int index, char subset[], int subsetSize) {
     if (index == n) {
@@ -417,14 +416,14 @@ int main() {
 $ g++ powerset.cpp -std=c++14 -o powerset (Visual Studio 2022 為C+14)
 $ powerset.exe
 (輸出):
-()
-(c)
-(b)
-(b,c)
-(a)
-(a,c)
-(a,b)
-(a,b,c)
+
+c
+b
+b,c
+a
+a,c
+a,b
+a,b,c
 ```
 
 ### 結論
@@ -453,12 +452,11 @@ $ powerset.exe
 #### printSubset
 ```cpp
 void printSubset(char subset[], int size) {
-    cout << "{";
     for (int i = 0; i < size; i++) {
         cout << subset[i];
         if (i < size - 1) cout << ",";
     }
-    cout << "}" << endl;
+    cout << "\n" << endl;
 }
 ```
 功能：印出子集合內容
@@ -468,12 +466,11 @@ void printSubset(char subset[], int size) {
 ```cpp
 void powerset(char set[], int n, int index, char subset[], int subsetSize) {
     if (index == n) {
+        
         printSubset(subset, subsetSize);
         return;
-    }
-    // 不選擇當前元素
+    } 
     powerset(set, n, index + 1, subset, subsetSize);
-    // 選擇當前元素
     subset[subsetSize] = set[index];
     powerset(set, n, index + 1, subset, subsetSize + 1);
 }
@@ -485,10 +482,9 @@ void powerset(char set[], int n, int index, char subset[], int subsetSize) {
 ```cpp
 int main() {
     char set[] = { 'a', 'b', 'c' };
-    int n = sizeof(set)/sizeof(set[0]);
-    char* subset = new char[n];
+    int n = 3;
+    char subset[10]; 
     powerset(set, n, 0, subset, 0);
-    delete[] subset;
     return 0;
 }
 ```
